@@ -46,6 +46,7 @@ Status VARCHAR(20));
 ");
 $stmt->execute();
 echo("Orders table made<br>");
+
 $stmt= $conn->prepare("DROP TABLE IF EXISTS tblbasket;
 CREATE TABLE tblbasket
 (OrderID INT(4) NOT NULL,
