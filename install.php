@@ -45,7 +45,15 @@ Dateplaced DATETIME NOT NULL,
 Status VARCHAR(20));
 ");
 $stmt->execute();
-echo("Orders table made");
-
+echo("Orders table made<br>");
+$stmt= $conn->prepare("DROP TABLE IF EXISTS tblbasket;
+CREATE TABLE tblbasket
+(OrderID INT(4) NOT NULL,
+FoodID INT(4) NOT NULL,
+Quantity INT(4) DEFAULT 1,
+PRIMARY KEY(OrderID,FoodID));
+");
+$stmt->execute();
+echo("Basket table made<br>");
 
 ?>
