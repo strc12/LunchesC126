@@ -3,6 +3,8 @@ include_once("connection.php");
 print_r($_POST);
 $role=1;
 $username="bob123";
+echo($role);
+echo($username);
 $stmt = $conn->prepare("INSERT INTO tblusers
 (UserID,Forename,Surname,Password,Year,House,Balance,Role,Username)
 VALUES
@@ -11,10 +13,10 @@ VALUES
 $stmt->bindParam(":forename",$_POST["forename"]);
 $stmt->bindParam(":surname",$_POST["surname"]);
 $stmt->bindParam(":password",$_POST["password"]);
-$stmt->bindParam(":year",$_POST["year"]);
+$stmt->bindParam(":year",$_POST["yeargroup"]);
 $stmt->bindParam(":house",$_POST["house"]);
-$stmt->bindParam(":balance",$_POST["forename"]);
+$stmt->bindParam(":balance",$_POST["balance"]);
 $stmt->bindParam(":role",$role);
-$stmt->bindParam(":username",$username);
+$stmt->bindParam(":username",$username);    
 $stmt->execute();
 ?>
