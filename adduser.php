@@ -1,8 +1,13 @@
 <?php
 include_once("connection.php");
 print_r($_POST);
-$role=1;
-$username="bob123";
+#role=0 for students and 1 for kitchen
+if($_POST["role"]=="student"){
+    $role=0;
+}else{
+    $role=1;
+}; 
+$username=$_POST["surname"].".".$_POST["forename"][0];
 echo($role);
 echo($username);
 $stmt = $conn->prepare("INSERT INTO tblusers
